@@ -16,7 +16,8 @@ function Board({ xIsNext, squares, onPlay }) {
   let status;
 
   if (winner) {
-    status = `Winner is ${winner}`;
+    status =
+      winner === "X" || winner === "O" ? `Winner is ${winner}` : "Match draw";
   } else {
     status = `Next player is ${xIsNext ? "X" : "O"}`;
   }
@@ -149,8 +150,14 @@ function calculateWinner(squares) {
   ];
   for (let i = 0; i < lines.length; i++) {
     const [a, b, c] = lines[i];
-    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+    if (squares[a] === squares[b] && squares[a] === squares[c]) {
       return squares[a];
+    } else if (
+      squares[a] !== squares[b] &&
+      squares[a] !== squares[c] &&
+      squares.every((element) => element !== null)
+    ) {
+      return "Match Draw";
     }
   }
   return null;
